@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perrong – Lokaltrafik live i Stockholm</title>
+<meta name="description" content="Stockholms tunnelbana, pendeltåg, bussar och spårvagnar live på hemskärmen – i perrongskyltens stil, i appen, i widgets och på låsskärmen.">
+<meta name="theme-color" content="#06080B">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6835905994">
+<!-- Social sharing preview. Make og:image an absolute URL once the site has its final address. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Perrong – Lokaltrafik live i Stockholm">
+<meta property="og:description" content="Tunnelbana, pendeltåg, bussar och spårvagnar live på hemskärmen, i perrongskyltens stil.">
+<meta property="og:image" content="img/share-sv.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/Doto-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+  // Pick the language before the page is drawn: ?lang= > saved choice > phone/browser language.
+  (function () {
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (!lang) { try { lang = localStorage.getItem("perrong-lang"); } catch (e) {} }
+    if (!lang) { lang = (navigator.language || "sv").toLowerCase().indexOf("sv") === 0 ? "sv" : "en"; }
+    document.documentElement.lang = lang === "en" ? "en" : "sv";
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 41 7"><circle cx="0.5" cy="0.5" r=".39"/><circle cx="1.5" cy="0.5" r=".39"/><circle cx="2.5" cy="0.5" r=".39"/><circle cx="3.5" cy="0.5" r=".39"/><circle cx="0.5" cy="1.5" r=".39"/><circle cx="4.5" cy="1.5" r=".39"/><circle cx="0.5" cy="2.5" r=".39"/><circle cx="4.5" cy="2.5" r=".39"/><circle cx="0.5" cy="3.5" r=".39"/><circle cx="1.5" cy="3.5" r=".39"/><circle cx="2.5" cy="3.5" r=".39"/><circle cx="3.5" cy="3.5" r=".39"/><circle cx="0.5" cy="4.5" r=".39"/><circle cx="0.5" cy="5.5" r=".39"/><circle cx="0.5" cy="6.5" r=".39"/><circle cx="6.5" cy="0.5" r=".39"/><circle cx="7.5" cy="0.5" r=".39"/><circle cx="8.5" cy="0.5" r=".39"/><circle cx="9.5" cy="0.5" r=".39"/><circle cx="10.5" cy="0.5" r=".39"/><circle cx="6.5" cy="1.5" r=".39"/><circle cx="6.5" cy="2.5" r=".39"/><circle cx="6.5" cy="3.5" r=".39"/><circle cx="7.5" cy="3.5" r=".39"/><circle cx="8.5" cy="3.5" r=".39"/><circle cx="9.5" cy="3.5" r=".39"/><circle cx="6.5" cy="4.5" r=".39"/><circle cx="6.5" cy="5.5" r=".39"/><circle cx="6.5" cy="6.5" r=".39"/><circle cx="7.5" cy="6.5" r=".39"/><circle cx="8.5" cy="6.5" r=".39"/><circle cx="9.5" cy="6.5" r=".39"/><circle cx="10.5" cy="6.5" r=".39"/><circle cx="12.5" cy="0.5" r=".39"/><circle cx="13.5" cy="0.5" r=".39"/><circle cx="14.5" cy="0.5" r=".39"/><circle cx="15.5" cy="0.5" r=".39"/><circle cx="12.5" cy="1.5" r=".39"/><circle cx="16.5" cy="1.5" r=".39"/><circle cx="12.5" cy="2.5" r=".39"/><circle cx="16.5" cy="2.5" r=".39"/><circle cx="12.5" cy="3.5" r=".39"/><circle cx="13.5" cy="3.5" r=".39"/><circle cx="14.5" cy="3.5" r=".39"/><circle cx="15.5" cy="3.5" r=".39"/><circle cx="12.5" cy="4.5" r=".39"/><circle cx="14.5" cy="4.5" r=".39"/><circle cx="12.5" cy="5.5" r=".39"/><circle cx="15.5" cy="5.5" r=".39"/><circle cx="12.5" cy="6.5" r=".39"/><circle cx="16.5" cy="6.5" r=".39"/><circle cx="18.5" cy="0.5" r=".39"/><circle cx="19.5" cy="0.5" r=".39"/><circle cx="20.5" cy="0.5" r=".39"/><circle cx="21.5" cy="0.5" r=".39"/><circle cx="18.5" cy="1.5" r=".39"/><circle cx="22.5" cy="1.5" r=".39"/><circle cx="18.5" cy="2.5" r=".39"/><circle cx="22.5" cy="2.5" r=".39"/><circle cx="18.5" cy="3.5" r=".39"/><circle cx="19.5" cy="3.5" r=".39"/><circle cx="20.5" cy="3.5" r=".39"/><circle cx="21.5" cy="3.5" r=".39"/><circle cx="18.5" cy="4.5" r=".39"/><circle cx="20.5" cy="4.5" r=".39"/><circle cx="18.5" cy="5.5" r=".39"/><circle cx="21.5" cy="5.5" r=".39"/><circle cx="18.5" cy="6.5" r=".39"/><circle cx="22.5" cy="6.5" r=".39"/><circle cx="25.5" cy="0.5" r=".39"/><circle cx="26.5" cy="0.5" r=".39"/><circle cx="27.5" cy="0.5" r=".39"/><circle cx="24.5" cy="1.5" r=".39"/><circle cx="28.5" cy="1.5" r=".39"/><circle cx="24.5" cy="2.5" r=".39"/><circle cx="28.5" cy="2.5" r=".39"/><circle cx="24.5" cy="3.5" r=".39"/><circle cx="28.5" cy="3.5" r=".39"/><circle cx="24.5" cy="4.5" r=".39"/><circle cx="28.5" cy="4.5" r=".39"/><circle cx="24.5" cy="5.5" r=".39"/><circle cx="28.5" cy="5.5" r=".39"/><circle cx="25.5" cy="6.5" r=".39"/><circle cx="26.5" cy="6.5" r=".39"/><circle cx="27.5" cy="6.5" r=".39"/><circle cx="30.5" cy="0.5" r=".39"/><circle cx="34.5" cy="0.5" r=".39"/><circle cx="30.5" cy="1.5" r=".39"/><circle cx="31.5" cy="1.5" r=".39"/><circle cx="34.5" cy="1.5" r=".39"/><circle cx="30.5" cy="2.5" r=".39"/><circle cx="32.5" cy="2.5" r=".39"/><circle cx="34.5" cy="2.5" r=".39"/><circle cx="30.5" cy="3.5" r=".39"/><circle cx="33.5" cy="3.5" r=".39"/><circle cx="34.5" cy="3.5" r=".39"/><circle cx="30.5" cy="4.5" r=".39"/><circle cx="34.5" cy="4.5" r=".39"/><circle cx="30.5" cy="5.5" r=".39"/><circle cx="34.5" cy="5.5" r=".39"/><circle cx="30.5" cy="6.5" r=".39"/><circle cx="34.5" cy="6.5" r=".39"/><circle cx="37.5" cy="0.5" r=".39"/><circle cx="38.5" cy="0.5" r=".39"/><circle cx="39.5" cy="0.5" r=".39"/><circle cx="36.5" cy="1.5" r=".39"/><circle cx="40.5" cy="1.5" r=".39"/><circle cx="36.5" cy="2.5" r=".39"/><circle cx="36.5" cy="3.5" r=".39"/><circle cx="38.5" cy="3.5" r=".39"/><circle cx="39.5" cy="3.5" r=".39"/><circle cx="40.5" cy="3.5" r=".39"/><circle cx="36.5" cy="4.5" r=".39"/><circle cx="40.5" cy="4.5" r=".39"/><circle cx="36.5" cy="5.5" r=".39"/><circle cx="40.5" cy="5.5" r=".39"/><circle cx="37.5" cy="6.5" r=".39"/><circle cx="38.5" cy="6.5" r=".39"/><circle cx="39.5" cy="6.5" r=".39"/><circle cx="40.5" cy="6.5" r=".39"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="#top" aria-label="Perrong">
+      <svg class="logo" viewBox="0 0 41 7" aria-hidden="true"><use href="#logo"/></svg>
+    </a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Språk / Language">
+        <button type="button" data-set-lang="sv" aria-label="Svenska">SV</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="btn btn-small" href="https://apps.apple.com/app/id6835905994">
+        <span class="sv" lang="sv">Hämta appen</span><span class="en" lang="en">Get the app</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <img class="hero-icon" src="img/icon-180.png" width="72" height="72" alt="">
+        <h1>
+          <span class="sv" lang="sv">Avgångar live<br>i <em>Stockholm</em></span>
+          <span class="en" lang="en">Live departures<br>in <em>Stockholm</em></span>
+        </h1>
+        <p class="lead">
+          <span class="sv" lang="sv">Tunnelbana, pendeltåg, bussar och spårvagnar – i appen, i widgets och på låsskärmen. I perrongskyltens stil.</span>
+          <span class="en" lang="en">Metro, commuter trains, buses and trams – in the app, in widgets and on the lock screen. Styled like the platform signs.</span>
+        </p>
+        <div class="cta">
+          <a class="btn btn-store" href="https://apps.apple.com/app/id6835905994">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+            <span class="sv" lang="sv">Hämta i App Store</span><span class="en" lang="en">Get it on the App Store</span>
+          </a>
+          <p class="cta-note">
+            <span class="sv" lang="sv">Gratis · för iPhone · Pro 49 kr, engångsköp</span>
+            <span class="en" lang="en">Free · for iPhone · Pro is a one-time purchase</span>
+          </p>
+        </div>
+      </div>
+      <div class="hero-phone">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="phone">
+          <img class="sv" lang="sv" src="img/app-sv.jpg" width="780" height="1481" alt="Perrong-appen med avgångar från Slussen, Stockholms södra och Hornstull">
+          <img class="en" lang="en" src="img/app-en.jpg" width="780" height="1481" alt="The Perrong app with departures from Slussen, Stockholms södra and Hornstull">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LED ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>14 Fruängen <b class="sv">Nu</b><b class="en">Now</b></span><span>41 Märsta 4 min</span><span>30 Sickla 5 min</span><span>4 Radiohuset 2 min</span><span>19 Hagsätra 3 min</span><span>27 Kårsta 8 min</span><span>11 Akalla 6 min</span>
+      <span>14 Fruängen <b class="sv">Nu</b><b class="en">Now</b></span><span>41 Märsta 4 min</span><span>30 Sickla 5 min</span><span>4 Radiohuset 2 min</span><span>19 Hagsätra 3 min</span><span>27 Kårsta 8 min</span><span>11 Akalla 6 min</span>
+    </div>
+  </div>
+
+  <!-- What the app does -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <p class="eyebrow"><span class="sv" lang="sv">Vad appen gör</span><span class="en" lang="en">What it does</span></p>
+      <h2>
+        <span class="sv" lang="sv">All lokaltrafik i Stockholm. Bara dina avgångar.</span>
+        <span class="en" lang="en">All of Stockholm's transit. Only your departures.</span>
+      </h2>
+      <p class="section-lead">
+        <span class="sv" lang="sv">Lägg till de avgångar du använder och se nästa direkt. Minuterna räknar ner av sig själva.</span>
+        <span class="en" lang="en">Add the departures you use and see the next one at a glance. The minutes count down on their own.</span>
+      </p>
+
+      <div class="modes">
+        <article class="mode">
+          <div class="badges"><span class="badge red">14</span><span class="badge green">19</span><span class="badge blue">11</span></div>
+          <h3><span class="sv" lang="sv">Tunnelbana</span><span class="en" lang="en">Metro</span></h3>
+          <p><span class="sv" lang="sv">Röda, gröna och blå linjen – varje linje och riktning.</span><span class="en" lang="en">The red, green and blue lines – every line and direction.</span></p>
+        </article>
+        <article class="mode">
+          <div class="badges"><span class="badge pink">40</span><span class="badge pink">41</span><span class="badge pink">43</span></div>
+          <h3><span class="sv" lang="sv">Pendeltåg</span><span class="en" lang="en">Commuter trains</span></h3>
+          <p><span class="sv" lang="sv">Från Södertälje och Nynäshamn till Uppsala, Märsta och Bålsta.</span><span class="en" lang="en">From Södertälje and Nynäshamn to Uppsala, Märsta and Bålsta.</span></p>
+        </article>
+        <article class="mode">
+          <div class="badges"><span class="badge orange">30</span><span class="badge orange">7</span><span class="badge purple">27</span></div>
+          <h3><span class="sv" lang="sv">Spårvagn och lokalbana</span><span class="en" lang="en">Trams and local railways</span></h3>
+          <p><span class="sv" lang="sv">Tvärbanan, Roslagsbanan, Saltsjöbanan, Lidingöbanan, Nockebybanan och Spårväg City.</span><span class="en" lang="en">Tvärbanan, Roslagsbanan, Saltsjöbanan, Lidingöbanan, Nockebybanan and Spårväg City.</span></p>
+        </article>
+        <article class="mode">
+          <div class="badges"><span class="badge bus">4</span><span class="badge bus">1</span><span class="badge bus">176</span></div>
+          <h3><span class="sv" lang="sv">Buss</span><span class="en" lang="en">Buses</span></h3>
+          <p><span class="sv" lang="sv">Alla busshållplatser i Stockholms län, även de med samma namn.</span><span class="en" lang="en">Every bus stop in the Stockholm region, even the ones that share a name.</span></p>
+        </article>
+      </div>
+
+      <ul class="perks">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+          <div>
+            <h3><span class="sv" lang="sv">Live och störningar</span><span class="en" lang="en">Live, with disruptions</span></h3>
+            <p><span class="sv" lang="sv">Förseningar och inställda avgångar på dina linjer visas direkt under kortet.</span><span class="en" lang="en">Delays and cancellations on your lines show up right under the card.</span></p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <div>
+            <h3><span class="sv" lang="sv">Närmaste hållplats</span><span class="en" lang="en">Nearest stop</span></h3>
+            <p><span class="sv" lang="sv">Ett tryck visar stationer och hållplatser nära dig. Platsen används bara i telefonen.</span><span class="en" lang="en">One tap lists the stations and stops near you. Your location stays on your phone.</span></p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+          <div>
+            <h3><span class="sv" lang="sv">Tidtabell som reserv</span><span class="en" lang="en">Timetable as backup</span></h3>
+            <p><span class="sv" lang="sv">Saknas live-tider visar appen planerade tider från en inbyggd tidtabell, så kortet aldrig står tomt.</span><span class="en" lang="en">When live times are missing, the app shows planned times from a built-in timetable, so a card is never empty.</span></p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div>
+            <h3><span class="sv" lang="sv">Inga uppgifter om dig</span><span class="en" lang="en">No data about you</span></h3>
+            <p><span class="sv" lang="sv">Inget konto, ingen spårning och ingen reklam.</span><span class="en" lang="en">No account, no tracking and no ads.</span></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Widgets -->
+  <section class="section section-alt" id="widgets">
+    <div class="wrap">
+      <p class="eyebrow">Widgets</p>
+      <h2>
+        <span class="sv" lang="sv">Nästa avgång utan att öppna appen</span>
+        <span class="en" lang="en">Your next departure without opening the app</span>
+      </h2>
+      <p class="section-lead">
+        <span class="sv" lang="sv">Widgets på hemskärmen och låsskärmen, med ↻-knapp när du vill ha färska tider direkt.</span>
+        <span class="en" lang="en">Widgets for the home screen and the lock screen, with a ↻ button when you want fresh times right away.</span>
+      </p>
+    </div>
+    <div class="shots" tabindex="0" aria-label="Widgets">
+      <figure class="shot">
+        <div class="phone phone-sm">
+          <img class="sv" lang="sv" src="img/home-sv.jpg" width="780" height="1481" loading="lazy" alt="Hemskärm med Perrong-widgets i olika storlekar">
+          <img class="en" lang="en" src="img/home-en.jpg" width="780" height="1481" loading="lazy" alt="Home screen with Perrong widgets in several sizes">
+        </div>
+        <figcaption>
+          <h3><span class="sv" lang="sv">Hemskärm</span><span class="en" lang="en">Home screen</span></h3>
+          <p><span class="sv" lang="sv">Liten, mellan och stor. Välj vilket kort varje widget visar.</span><span class="en" lang="en">Small, medium and large. Choose which card each widget shows.</span></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone phone-sm">
+          <img class="sv" lang="sv" src="img/lock-sv.jpg" width="780" height="1481" loading="lazy" alt="Låsskärm med nedräkning till nästa tåg">
+          <img class="en" lang="en" src="img/lock-en.jpg" width="780" height="1481" loading="lazy" alt="Lock screen counting down to the next train">
+        </div>
+        <figcaption>
+          <h3><span class="sv" lang="sv">Låsskärm</span><span class="en" lang="en">Lock screen</span></h3>
+          <p><span class="sv" lang="sv">Se när tåget går utan att låsa upp – en nedräkningsring eller en rad ovanför klockan.</span><span class="en" lang="en">See when your train leaves without unlocking – a countdown ring or a line above the clock.</span></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone phone-sm">
+          <img class="sv" lang="sv" src="img/signs-sv.jpg" width="780" height="1481" loading="lazy" alt="LED-skylt, Modern LED och busskylt som widgets">
+          <img class="en" lang="en" src="img/signs-en.jpg" width="780" height="1481" loading="lazy" alt="LED sign, Modern LED and bus sign widgets">
+        </div>
+        <figcaption>
+          <h3><span class="sv" lang="sv">LED-skyltar</span><span class="en" lang="en">LED signs</span></h3>
+          <p><span class="sv" lang="sv">Orange LED-skylt, Modern LED och busskylt – som på perrongen. Ingår i Pro.</span><span class="en" lang="en">Orange LED sign, Modern LED and the bus sign – just like on the platform. Part of Pro.</span></p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Pro -->
+  <section class="section" id="pro">
+    <div class="wrap pro">
+      <div class="pro-sign" aria-hidden="true">
+        <div class="pro-stripe"></div>
+        <div class="led">
+          <div class="led-row big"><span>Perrong</span><span>PRO</span></div>
+          <div class="led-row"><span class="sv">Ett köp</span><span class="en">One purchase</span><span class="sv">49 kr</span><span class="en">SEK 49</span></div>
+        </div>
+      </div>
+      <div class="pro-text">
+        <p class="eyebrow">Perrong Pro</p>
+        <h2>
+          <span class="sv" lang="sv">Lås upp allt. En gång.</span>
+          <span class="en" lang="en">Unlock everything. Once.</span>
+        </h2>
+        <p class="section-lead">
+          <span class="sv" lang="sv"><strong>49 kr</strong> – ett engångsköp, ingen prenumeration. Behåll Pro för alltid, även på en ny telefon.</span>
+          <span class="en" lang="en">A <strong>one-time purchase</strong> (SEK 49 in Sweden) – no subscription. Keep Pro forever, even on a new phone.</span>
+        </p>
+        <ul class="checks">
+          <li><span class="sv" lang="sv">Obegränsat antal kort och flera linjer per kort</span><span class="en" lang="en">Unlimited cards and several lines per card</span></li>
+          <li><span class="sv" lang="sv">Anpassade kort med linjer från flera stationer</span><span class="en" lang="en">Custom cards with lines from several stations</span></li>
+          <li><span class="sv" lang="sv">Stor och bred widget, LED-widgets och busskylt</span><span class="en" lang="en">Large and wide widgets, LED widgets and the bus sign</span></li>
+          <li><span class="sv" lang="sv">Smart ordning efter tid på dygnet</span><span class="en" lang="en">Smart order by time of day</span></li>
+        </ul>
+        <p class="free-note">
+          <span class="sv" lang="sv">Gratis: upp till två avgångar, med widgets på hem- och låsskärmen.</span>
+          <span class="en" lang="en">Free: up to two departures, with home and lock screen widgets.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call to action -->
+  <section class="final">
+    <div class="wrap final-inner">
+      <svg class="logo logo-big" viewBox="0 0 41 7" role="img" aria-label="Perrong"><use href="#logo"/></svg>
+      <h2>
+        <span class="sv" lang="sv">Nästa tåg, direkt på hemskärmen.</span>
+        <span class="en" lang="en">Your next train, right on your home screen.</span>
+      </h2>
+      <a class="btn btn-store" href="https://apps.apple.com/app/id6835905994">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+        <span class="sv" lang="sv">Hämta i App Store</span><span class="en" lang="en">Get it on the App Store</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="img/icon-180.png" width="40" height="40" alt="" loading="lazy">
+      <span>Perrong</span>
+    </div>
+    <nav class="footer-links" aria-label="Länkar / Links">
+      <a href="https://outrageous-margin-737.notion.site/Perrong-Support-41b0ecc93a188080b7e2d7934b376b9c">Support</a>
+      <a href="https://outrageous-margin-737.notion.site/Perrong-Privacy-Policy-41b0ecc93a188080a519d806119a8503"><span class="sv" lang="sv">Integritetspolicy</span><span class="en" lang="en">Privacy policy</span></a>
+      <a href="mailto:perrong@chimoru.dev">perrong@chimoru.dev</a>
+    </nav>
+    <p class="footer-small">
+      <span class="sv" lang="sv">Data från <a href="https://www.trafiklab.se">Trafiklab.se</a>. Perrong är en fristående app och inte en officiell app från SL eller Region Stockholm.</span>
+      <span class="en" lang="en">Data from <a href="https://www.trafiklab.se">Trafiklab.se</a>. Perrong is an independent app and not an official app from SL or Region Stockholm.</span>
+    </p>
+    <p class="footer-small">© 2026 Timor Mangal</p>
+  </div>
+</footer>
+
+<script>
+  // Language switch: shows the Swedish or English text, remembers the choice.
+  (function () {
+    var texts = {
+      sv: { title: "Perrong – Lokaltrafik live i Stockholm",
+            description: "Stockholms tunnelbana, pendeltåg, bussar och spårvagnar live på hemskärmen – i perrongskyltens stil, i appen, i widgets och på låsskärmen." },
+      en: { title: "Perrong – Live Stockholm transit",
+            description: "Stockholm's metro, commuter trains, buses and trams live on your home screen – styled like the platform signs, in the app, in widgets and on the lock screen." }
+    };
+    function apply(lang) {
+      document.documentElement.lang = lang;
+      document.title = texts[lang].title;
+      document.querySelector('meta[name="description"]').setAttribute("content", texts[lang].description);
+      document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+      });
+    }
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = b.getAttribute("data-set-lang");
+        try { localStorage.setItem("perrong-lang", lang); } catch (e) {}
+        apply(lang);
+      });
+    });
+    apply(document.documentElement.lang === "en" ? "en" : "sv");
+  })();
+</script>
+</body>
+</html>
