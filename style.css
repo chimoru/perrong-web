@@ -160,7 +160,7 @@ p { margin: 0; }
 .section-lead strong { color: var(--text); }
 
 /* Transport modes */
-.modes { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.modes { margin-top: 48px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .mode { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; position: relative; overflow: hidden; }
 .mode::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--blue); opacity: .8; }
 .mode h3 { margin-top: 18px; }
@@ -179,6 +179,7 @@ p { margin: 0; }
 .badge.orange { background: var(--tram); color: #1E1104; }
 .badge.purple { background: var(--local-rail); color: #fff; }
 .badge.bus { background: #E6E9EF; color: #111; }
+.badge.boat { background: #2C5FAF; color: #fff; }
 
 /* Perks */
 .perks { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 48px; }
@@ -241,6 +242,8 @@ p { margin: 0; }
 /* Tablet */
 @media (max-width: 960px) {
   .modes { grid-template-columns: repeat(2, 1fr); }
+  /* Five modes: the last one spans the row instead of leaving a gap. */
+  .mode:last-child:nth-child(odd) { grid-column: span 2; }
   .phone-sm { --w: 250px; }
 }
 
@@ -271,4 +274,5 @@ p { margin: 0; }
 
 @media (max-width: 420px) {
   .modes { grid-template-columns: 1fr; }
+  .mode:last-child:nth-child(odd) { grid-column: auto; }
 }
